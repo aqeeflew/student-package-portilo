@@ -2,6 +2,8 @@
 
 Template portfolio ringkas untuk pelajar / intern / fresh grad. Next.js + Tailwind, static export.
 
+Demo: https://portilo-student-demo.vercel.app
+
 ## Cara buat untuk client baru (±1 jam kerja)
 
 1. **Use this template** → buat repo baru untuk client (cth `portilo-client-aisyah`).
