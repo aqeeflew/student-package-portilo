@@ -217,7 +217,7 @@ html[data-theme="clarity"] {
   font-weight: 800;
   letter-spacing: -0.035em;
   line-height: 0.92;
-  font-size: clamp(3rem, 9.5vw, 7.75rem);
+  font-size: clamp(2.75rem, 7.6vw, 6.5rem);
 }
 [data-theme="clarity"] .section-title {
   font-family: var(--font-display);
@@ -238,4 +238,5 @@ html[data-theme="clarity"] {
   [data-theme="clarity"] .photo { transition: none; }
 }
 [data-theme="clarity"] .contact-title { font-family: var(--font-display); font-stretch: 112%; letter-spacing: -0.02em; }
-@media (min-width: 1024px) { [data-theme="clarity"] .photo-wrap { max-width: 22rem; } }
+@media (min-width: 1024px) { [data-theme="clarity"] .photo-wrap { max-width: none; width: 20rem; } }
+[data-theme="clarity"] .loc-pill { max-width: none; }
