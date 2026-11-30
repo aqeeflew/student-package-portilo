@@ -41,7 +41,7 @@ export default function Home() {
             aria-hidden
             className="glow pointer-events-none absolute -top-40 left-1/2 h-[36rem] w-[56rem] -translate-x-1/2 rounded-full bg-gradient-to-br from-accent/25 via-accent-2/10 to-transparent blur-3xl"
           />
-          <div className="relative mx-auto grid min-h-[90vh] max-w-6xl items-center gap-12 px-4 pt-28 pb-16 sm:px-6 lg:grid-cols-[1.4fr_1fr]">
+          <div className="relative mx-auto grid min-h-[88vh] max-w-6xl items-center gap-12 px-4 pt-28 pb-16 sm:px-6 lg:grid-cols-[1.4fr_1fr]">
             <div>
               {config.status && (
                 <p className="reveal mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-sm text-mute">
@@ -123,8 +123,8 @@ export default function Home() {
             {config.stats.length > 0 && (
               <div className="grid grid-cols-3 gap-3 md:grid-cols-1">
                 {config.stats.map((s) => (
-                  <div key={s.label} className="card reveal p-5">
-                    <p className="text-3xl font-extrabold" data-count={s.value}>
+                  <div key={s.label} className="stat card reveal p-5">
+                    <p className="stat-value text-3xl font-extrabold" data-count={s.value}>
                       {s.value}
                     </p>
                     <p className="mt-1 text-sm text-mute">{s.label}</p>
@@ -159,12 +159,25 @@ export default function Home() {
         {/* PROJECTS */}
         <section id="projects" className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
           <SectionHead kicker="Projects" title="Things I've built" />
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-2">
             {config.projects.map((p, idx) => (
-              <article key={p.title + idx} data-tilt className="card reveal group flex flex-col overflow-hidden">
+              <article
+                key={p.title + idx}
+                data-tilt={idx === 0 ? undefined : ""}
+                className={`project card reveal group flex flex-col overflow-hidden ${
+                  idx === 0 ? "project-featured md:col-span-2 lg:grid lg:grid-cols-[1.35fr_1fr]" : ""
+                }`}
+              >
                 {p.image ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={p.image} alt="" className="aspect-video w-full border-b border-line object-cover" loading="lazy" />
+                  <div className="project-media overflow-hidden border-b border-line lg:border-b-0">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={p.image}
+                      alt={`Screenshot of ${p.title}`}
+                      className="aspect-video h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                      loading="lazy"
+                    />
+                  </div>
                 ) : (
                   <div className="px-6 pt-6">
                     <div className="grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-accent/30 to-accent-2/20 font-bold text-accent">
@@ -172,13 +185,15 @@ export default function Home() {
                     </div>
                   </div>
                 )}
-                <div className="flex flex-1 flex-col p-6">
-                  <h3 className="text-xl font-bold">{p.title}</h3>
+                <div className={`flex flex-1 flex-col p-6 ${idx === 0 ? "lg:p-10" : ""}`}>
+                  {idx === 0 && <p className="mb-2 text-sm font-semibold text-accent">Featured project</p>}
+                  <h3 className={`font-bold ${idx === 0 ? "text-2xl lg:text-3xl" : "text-xl"}`}>{p.title}</h3>
                   <p className="mt-3 flex-1 leading-relaxed text-mute">{p.description}</p>
                   <div className="mt-5 flex flex-wrap gap-2">
                     {p.tags.map((t) => (
-                      <span key={t} className="text-xs font-semibold text-accent-2">
-                        #{t}
+                      <span key={t} className="tag text-xs font-semibold text-accent-2">
+                        <span className="hash">#</span>
+                        {t}
                       </span>
                     ))}
                   </div>

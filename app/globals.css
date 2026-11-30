@@ -240,3 +240,21 @@ html[data-theme="clarity"] {
 [data-theme="clarity"] .contact-title { font-family: var(--font-display); font-stretch: 112%; letter-spacing: -0.02em; }
 @media (min-width: 1024px) { [data-theme="clarity"] .photo-wrap { max-width: none; width: 20rem; } }
 [data-theme="clarity"] .loc-pill { max-width: none; }
+
+/* ---- shared polish ---- */
+.project-featured .project-media img { aspect-ratio: 16 / 9; }
+@media (min-width: 1024px) {
+  .project-featured .project-media { border-right: 1px solid var(--color-line); }
+  .project-featured .project-media img { aspect-ratio: auto; min-height: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .project img { transition: none; } }
+
+/* ---- clarity polish ---- */
+[data-theme="clarity"] .stat { padding: 1.25rem 0 0; background: none; border: 0; border-top: 1px solid var(--color-line); border-radius: 0; }
+[data-theme="clarity"] .stat:hover { border-color: var(--color-line); }
+[data-theme="clarity"] .stat-value { font-family: var(--font-display); font-stretch: 120%; font-size: 2.5rem; line-height: 1; color: var(--color-accent); }
+[data-theme="clarity"] .tag { border: 1px solid var(--color-line); padding: 0.15rem 0.5rem; border-radius: 3px; color: var(--color-fg-2); font-weight: 500; }
+[data-theme="clarity"] .tag .hash { display: none; }
+[data-theme="clarity"] #skills .card span { background: var(--color-ink); }
+[data-theme="clarity"] .project-featured { border-color: var(--color-fg); }
+[data-theme="clarity"] .project:hover h3 { color: var(--color-accent); }
