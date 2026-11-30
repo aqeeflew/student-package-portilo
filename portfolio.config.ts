@@ -16,88 +16,78 @@
 
 export const config = {
   // ---------- ASAS ----------
-  name: "Aisyah", // nama pendek (logo nav, "Hi, I'm ...")
-  fullName: "Nur Aisyah binti Rahman",
-  // Tajuk yang bertaip & bertukar dalam hero (1 pun boleh)
-  roles: ["Software Engineering Student", "Frontend Developer", "UI/UX Enthusiast"],
+  name: "Aqeef",
+  fullName: "Muhammad Aqeef bin Azhar",
+  roles: ["SOC Analyst Intern", "Cybersecurity Student", "Web Developer"],
   tagline:
-    "Final-year Software Engineering student who loves turning ideas into clean, fast and friendly web apps. Currently looking for an internship in web or mobile development.",
-  location: "Johor Bahru, Johor",
-  photo: "/photo.svg", // "" = tunjuk huruf awal nama
-  cvUrl: "/cv.pdf", // "" = sorok butang Download CV
-  status: "Open for internship · Mar 2027", // "" = sorok badge hijau
+    "CompTIA Security+ certified Computer Science student at UiTM. I monitor, detect and respond to threats as a SOC intern, and I build fast portfolio websites on the side.",
+  location: "Shah Alam, Selangor",
+  photo: "/profile.webp",
+  cvUrl: "/Aqeef-Resume.pdf",
+  status: "Open to cybersecurity roles",
 
-  // URL site sebenar (untuk preview link WhatsApp/LinkedIn)
-  siteUrl: "https://portilo-student-demo.vercel.app",
+  siteUrl: "https://portilo-student-aqeef.vercel.app",
 
-  // Tema:
-  //  preset "glass"   = gelap, kaca, gradient (default Portilo)
-  //  preset "clarity" = cerah, bersih, tegas (sesuai IT/engineering/korporat)
-  // accent / accent2 = warna utama (hex). Cadangan clarity: "#1f4fff" & "#1f4fff".
-  theme: { preset: "glass" as "glass" | "clarity", accent: "#34d399", accent2: "#22d3ee" },
+  theme: { preset: "clarity" as "glass" | "clarity", accent: "#1f4fff", accent2: "#1f4fff" },
 
   // ---------- ABOUT ----------
   about: [
-    "Hi! I'm Aisyah, a final-year Bachelor of Software Engineering student at Universiti Teknologi Malaysia (UTM).",
-    "I enjoy building things people actually use — from a campus food-ordering app to a dashboard for my faculty's club. I care about clean code, good design and shipping on time.",
+    "I'm a final-year Computer Science (Netcentric Computing) student at UiTM Shah Alam and a Security Operations Center intern at Sakra Edutech.",
+    "Day to day I work with Wazuh SIEM, pfSense, Nginx and Proxmox VE: writing detection rules mapped to MITRE ATT&CK, triaging alerts and keeping networks segmented. I'm looking for a role in security operations and infrastructure.",
   ],
-  // 3 nombor ringkas (CGPA, projek, dll). [] = sorok
   stats: [
-    { value: "3.72", label: "CGPA" },
-    { value: "8+", label: "Projects built" },
-    { value: "2", label: "Hackathons" },
+    { value: "3.58", label: "CGPA at UiTM" },
+    { value: "4", label: "Certifications" },
+    { value: "3rd", label: "i-Hack Pitching 2026" },
   ],
 
   // ---------- SKILLS ----------
   skills: [
-    { group: "Languages", items: ["JavaScript", "TypeScript", "Java", "Python", "SQL"] },
-    { group: "Frameworks & Tools", items: ["React", "Next.js", "Tailwind CSS", "Flutter", "Firebase", "Git"] },
-    { group: "Soft Skills", items: ["Teamwork", "Public speaking", "Problem solving", "Leadership"] },
+    { group: "Security operations", items: ["SIEM (Wazuh)", "Alert triage", "Log analysis", "Incident response", "MITRE ATT&CK", "Sysmon"] },
+    { group: "Networks & systems", items: ["pfSense", "Nginx reverse proxy", "Network segmentation", "Linux", "Windows", "Proxmox VE", "Docker"] },
+    { group: "Code & web", items: ["PowerShell", "C++", "JavaScript", "SQL", "Next.js", "Tailwind CSS", "Git"] },
   ],
 
   // ---------- 3 PROJEK ----------
-  // image: "/projects/nama.jpg" (pilihan). live / code: link (pilihan)
   projects: [
     {
-      title: "MakanUTM — Campus Food Ordering",
+      title: "Cloudie: secure cloud storage",
       description:
-        "A mobile-first web app for students to pre-order from campus cafés and skip the queue. Real-time order status with Firebase.",
-      tags: ["React", "Firebase", "PWA"],
-      image: "/projects/project-1.svg",
-      live: "https://example.com",
-      code: "https://github.com",
-    },
-    {
-      title: "ClubHub Dashboard",
-      description:
-        "An admin dashboard for my faculty club to manage members, events and attendance using QR codes. Used by 300+ students.",
-      tags: ["Next.js", "Tailwind", "Supabase"],
-      image: "/projects/project-2.svg",
-      live: "",
-      code: "https://github.com",
-    },
-    {
-      title: "StudyBuddy — FYP",
-      description:
-        "Final Year Project: a Flutter app that matches students into study groups by course and timetable, with chat and reminders.",
-      tags: ["Flutter", "Dart", "FYP"],
-      image: "/projects/project-3.svg",
+        "My final year project. AES-encrypted cloud storage with an AI malware analyzer that scans every upload before it is stored. 3rd place at i-Hack 2026, showcased at NEXSEC 2026.",
+      tags: ["AES", "AI", "Cloud", "FYP"],
+      image: "/projects/cloudie.webp",
       live: "",
       code: "",
+    },
+    {
+      title: "MySecureSME SOC monitoring",
+      description:
+        "At Sakra Edutech I deployed Wazuh 4.x for a SOC serving Malaysian SMEs, wrote MITRE ATT&CK-mapped rules for brute force, failed logons and PowerShell abuse, and automated agent rollout.",
+      tags: ["Wazuh", "Sysmon", "PowerShell"],
+      image: "/projects/mysecuresme.webp",
+      live: "",
+      code: "",
+    },
+    {
+      title: "Personal portfolio",
+      description:
+        "My main portfolio site, built with Next.js and Tailwind CSS as a fully static site. Interactive terminal, scroll story and trophy cards.",
+      tags: ["Next.js", "React", "Tailwind"],
+      image: "/projects/portfolio.webp",
+      live: "https://aqeef-portfolio.vercel.app",
+      code: "https://github.com/aqeeflew/portfolio",
     },
   ],
 
   // ---------- CONTACT ----------
-  email: "aisyah.rahman@example.com",
-  // Nombor WhatsApp format antarabangsa tanpa + (cth "60123456789"). "" = sorok
-  whatsapp: "",
+  email: "aqeef1303@gmail.com",
+  whatsapp: "60104264417",
   socials: [
-    { label: "LinkedIn", url: "https://www.linkedin.com" },
-    { label: "GitHub", url: "https://github.com" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/aqeefazhar" },
+    { label: "GitHub", url: "https://github.com/aqeeflew" },
     { label: "Instagram", url: "" },
   ],
 
-  // Kredit kecil kat footer (boleh set false kalau client minta buang)
   showPortiloCredit: true,
 };
 
