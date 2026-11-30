@@ -30,8 +30,11 @@ export const config = {
   // URL site sebenar (untuk preview link WhatsApp/LinkedIn)
   siteUrl: "https://portilo-student-demo.vercel.app",
 
-  // Warna tema (hex). Default ikut brand Portilo.
-  theme: { accent: "#34d399", accent2: "#22d3ee" },
+  // Tema:
+  //  preset "glass"   = gelap, kaca, gradient (default Portilo)
+  //  preset "clarity" = cerah, bersih, tegas (sesuai IT/engineering/korporat)
+  // accent / accent2 = warna utama (hex). Cadangan clarity: "#1f4fff" & "#1f4fff".
+  theme: { preset: "glass" as "glass" | "clarity", accent: "#34d399", accent2: "#22d3ee" },
 
   // ---------- ABOUT ----------
   about: [

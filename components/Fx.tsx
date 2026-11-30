@@ -21,7 +21,7 @@ export default function Fx() {
       const x = e.clientX - r.left, y = e.clientY - r.top;
       el.style.setProperty("--mx", `${x}px`);
       el.style.setProperty("--my", `${y}px`);
-      if (el.hasAttribute("data-tilt") && fine && !reduce) {
+      if (el.hasAttribute("data-tilt") && fine && !reduce && document.documentElement.dataset.theme !== "clarity") {
         const rx = (y / r.height - 0.5) * -6, ry = (x / r.width - 0.5) * 6;
         el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
       }

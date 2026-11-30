@@ -59,14 +59,14 @@ export default function Nav({ name }: { name: string }) {
               key={l.href}
               href={l.href}
               aria-current={active === l.href.slice(1) ? "location" : undefined}
-              className="relative py-2 transition hover:text-white aria-[current]:text-white after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-accent after:transition-transform aria-[current]:after:scale-x-100"
+              className="relative py-2 transition hover:text-fg aria-[current]:text-fg after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-accent after:transition-transform aria-[current]:after:scale-x-100"
             >
               {l.label}
             </a>
           ))}
           <a
             href="#contact"
-            className="rounded-full bg-accent px-4 py-2 font-semibold text-ink transition hover:brightness-110"
+            className="rounded-full bg-accent px-4 py-2 font-semibold text-on-accent transition hover:brightness-110"
           >
             Contact
           </a>
@@ -91,7 +91,7 @@ export default function Nav({ name }: { name: string }) {
               href={l.href}
               onClick={() => setOpen(false)}
               aria-current={active === l.href.slice(1) ? "location" : undefined}
-              className="rounded-lg px-3 py-3 text-mute hover:bg-white/5 hover:text-white aria-[current]:bg-accent/10 aria-[current]:text-accent"
+              className="rounded-lg px-3 py-3 text-mute hover:bg-surface hover:text-fg aria-[current]:bg-accent/10 aria-[current]:text-accent"
             >
               {l.label}
             </a>

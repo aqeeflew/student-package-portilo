@@ -15,6 +15,8 @@ Demo: https://portilo-student-demo.vercel.app
 4. Set `siteUrl` kepada subdomain client (cth `https://aisyah.pages.dev`).
 5. `npm install && npm run dev` → semak → push → deploy (Cloudflare Pages: build `npm run build`, output `out`).
 
+Tema: `theme.preset` = `"glass"` (gelap, default) atau `"clarity"` (cerah, sesuai IT/engineering).
+
 Medan kosong (`""`) atau array kosong (`[]`) disorok automatik.
 
 ## Section

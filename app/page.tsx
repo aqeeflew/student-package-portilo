@@ -7,8 +7,8 @@ import Fx from "@/components/Fx";
 function SectionHead({ kicker, title }: { kicker: string; title: string }) {
   return (
     <div className="reveal mb-10">
-      <p className="mb-2 text-sm font-semibold tracking-widest text-accent uppercase">{kicker}</p>
-      <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{title}</h2>
+      <p className="kicker mb-2 text-sm font-semibold tracking-widest text-accent uppercase">{kicker}</p>
+      <h2 className="section-title text-3xl font-extrabold tracking-tight sm:text-4xl">{title}</h2>
     </div>
   );
 }
@@ -39,26 +39,32 @@ export default function Home() {
         <section className="relative overflow-hidden">
           <div
             aria-hidden
-            className="pointer-events-none absolute -top-40 left-1/2 h-[36rem] w-[56rem] -translate-x-1/2 rounded-full bg-gradient-to-br from-accent/25 via-accent-2/10 to-transparent blur-3xl"
+            className="glow pointer-events-none absolute -top-40 left-1/2 h-[36rem] w-[56rem] -translate-x-1/2 rounded-full bg-gradient-to-br from-accent/25 via-accent-2/10 to-transparent blur-3xl"
           />
           <div className="relative mx-auto grid min-h-[90vh] max-w-6xl items-center gap-12 px-4 pt-28 pb-16 sm:px-6 lg:grid-cols-[1.4fr_1fr]">
             <div>
               {config.status && (
-                <p className="reveal mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-line bg-white/5 px-3 py-1 text-sm text-mute">
+                <p className="reveal mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-sm text-mute">
                   <span className="h-2 w-2 animate-pulse rounded-full bg-accent" /> {config.status}
                 </p>
               )}
-              <h1 className="reveal text-5xl font-extrabold tracking-tight sm:text-7xl">
-                Hi, I&apos;m <span className="grad-text">{config.name}</span>
+              <h1 className="hero-title reveal text-5xl font-extrabold tracking-tight sm:text-7xl">
+                {config.theme.preset === "clarity" ? (
+                  config.fullName
+                ) : (
+                  <>
+                    Hi, I&apos;m <span className="grad-text">{config.name}</span>
+                  </>
+                )}
               </h1>
-              <p className="reveal mt-4 min-h-9 text-2xl font-semibold text-slate-300 sm:text-3xl">
+              <p className="reveal mt-4 min-h-9 text-2xl font-semibold text-fg-2 sm:text-3xl">
                 <RotatingRole roles={config.roles} />
               </p>
               <p className="reveal mt-6 max-w-2xl text-lg leading-relaxed text-mute">{config.tagline}</p>
               <div className="reveal mt-10 grid gap-3 sm:flex sm:flex-wrap">
                 <a
                   href="#projects"
-                  className="rounded-full bg-accent px-6 py-3 text-center font-semibold text-ink transition hover:brightness-110"
+                  className="rounded-full bg-accent px-6 py-3 text-center font-semibold text-on-accent transition hover:brightness-110"
                 >
                   View my projects
                 </a>
@@ -66,7 +72,7 @@ export default function Home() {
                   <a
                     href={config.cvUrl}
                     download
-                    className="rounded-full border border-line bg-white/5 px-6 py-3 text-center font-semibold transition hover:bg-white/10"
+                    className="rounded-full border border-line bg-surface px-6 py-3 text-center font-semibold transition hover:bg-surface-2"
                   >
                     Download CV ↓
                   </a>
@@ -79,15 +85,15 @@ export default function Home() {
               <div className="relative">
                 <div
                   aria-hidden
-                  className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-accent/50 to-accent-2/40 opacity-60 blur-2xl"
+                  className="glow absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-accent/50 to-accent-2/40 opacity-60 blur-2xl"
                 />
-                <div className="card relative overflow-hidden rounded-[2rem] p-2">
+                <div className="photo-frame card relative overflow-hidden rounded-[2rem] p-2">
                   {config.photo ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={config.photo}
                       alt={`Photo of ${config.fullName}`}
-                      className="aspect-[4/5] w-full rounded-[1.6rem] object-cover"
+                      className="photo aspect-[4/5] w-full rounded-[1.6rem] object-cover"
                     />
                   ) : (
                     <div className="grid aspect-[4/5] w-full place-items-center rounded-[1.6rem] bg-ink-2">
@@ -95,7 +101,7 @@ export default function Home() {
                     </div>
                   )}
                 </div>
-                <div className="glass-nav absolute -bottom-5 left-1/2 w-max max-w-[90%] -translate-x-1/2 rounded-full px-5 py-2 text-center text-sm font-semibold">
+                <div className="loc-pill glass-nav absolute -bottom-5 left-1/2 w-max max-w-[90%] -translate-x-1/2 rounded-full px-5 py-2 text-center text-sm font-semibold">
                   📍 {config.location}
                 </div>
               </div>
@@ -107,7 +113,7 @@ export default function Home() {
         <section id="about" className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
           <SectionHead kicker="About" title="A bit about me" />
           <div className="grid items-start gap-10 md:grid-cols-[1.6fr_1fr]">
-            <div className="space-y-4 text-lg leading-relaxed text-slate-300">
+            <div className="space-y-4 text-lg leading-relaxed text-fg-2">
               {config.about.map((p) => (
                 <p key={p} className="reveal">
                   {p}
@@ -139,7 +145,7 @@ export default function Home() {
                   <h3 className="mb-4 font-bold">{g.group}</h3>
                   <div className="flex flex-wrap gap-2">
                     {g.items.map((s) => (
-                      <span key={s} className="rounded-full border border-line bg-white/5 px-3 py-1 text-sm text-slate-300">
+                      <span key={s} className="rounded-full border border-line bg-surface px-3 py-1 text-sm text-fg-2">
                         {s}
                       </span>
                     ))}
@@ -184,7 +190,7 @@ export default function Home() {
                         </a>
                       )}
                       {p.code && (
-                        <a href={p.code} target="_blank" rel="noreferrer" className="text-mute hover:text-white">
+                        <a href={p.code} target="_blank" rel="noreferrer" className="text-mute hover:text-fg">
                           Code ↗
                         </a>
                       )}
@@ -201,7 +207,7 @@ export default function Home() {
           <div className="card reveal relative overflow-hidden p-8 text-center sm:p-14">
             <div
               aria-hidden
-              className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[40rem] -translate-x-1/2 rounded-full bg-accent/20 blur-3xl"
+              className="glow pointer-events-none absolute -top-24 left-1/2 h-64 w-[40rem] -translate-x-1/2 rounded-full bg-accent/20 blur-3xl"
             />
             <div className="relative">
               <h2 className="text-3xl font-extrabold tracking-tight sm:text-5xl">
@@ -214,7 +220,7 @@ export default function Home() {
                 {config.email && (
                   <a
                     href={`mailto:${config.email}`}
-                    className="max-w-full rounded-full bg-accent px-6 py-3 font-semibold break-all text-ink transition hover:brightness-110"
+                    className="max-w-full rounded-full bg-accent px-6 py-3 font-semibold break-all text-on-accent transition hover:brightness-110"
                   >
                     <span className="inline-flex items-center gap-2">
                       <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
@@ -227,7 +233,7 @@ export default function Home() {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="rounded-full border border-line bg-white/5 px-6 py-3 font-semibold transition hover:bg-white/10"
+                    className="rounded-full border border-line bg-surface px-6 py-3 font-semibold transition hover:bg-surface-2"
                   >
                     <span className="inline-flex items-center gap-2">
                       <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z" /></svg>
@@ -239,7 +245,7 @@ export default function Home() {
               {socials.length > 0 && (
                 <div className="mt-6 flex flex-wrap justify-center gap-2 text-sm text-mute">
                   {socials.map((s) => (
-                    <a key={s.label} href={s.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center rounded-full px-4 hover:bg-white/5 hover:text-white">
+                    <a key={s.label} href={s.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center rounded-full px-4 hover:bg-surface hover:text-fg">
                       {s.label} ↗
                     </a>
                   ))}
@@ -254,7 +260,7 @@ export default function Home() {
         © {new Date().getFullYear()} {config.fullName}
         {config.showPortiloCredit && (
           <>
-            {" · "}Website by <span className="font-semibold text-slate-300">Portilo</span>
+            {" · "}Website by <span className="font-semibold text-fg-2">Portilo</span>
           </>
         )}
       </footer>
