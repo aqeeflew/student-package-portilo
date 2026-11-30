@@ -81,7 +81,7 @@ export default function Home() {
             </div>
 
             {/* Photo */}
-            <div className="reveal mx-auto w-full max-w-xs lg:max-w-sm">
+            <div className="photo-wrap reveal mx-auto w-full max-w-xs lg:max-w-sm">
               <div className="relative">
                 <div
                   aria-hidden
@@ -101,7 +101,7 @@ export default function Home() {
                     </div>
                   )}
                 </div>
-                <div className="loc-pill glass-nav absolute -bottom-5 left-1/2 w-max max-w-[90%] -translate-x-1/2 rounded-full px-5 py-2 text-center text-sm font-semibold">
+                <div className="loc-pill glass-nav whitespace-nowrap absolute -bottom-5 left-1/2 w-max max-w-[90%] -translate-x-1/2 rounded-full px-5 py-2 text-center text-sm font-semibold">
                   📍 {config.location}
                 </div>
               </div>
@@ -210,7 +210,7 @@ export default function Home() {
               className="glow pointer-events-none absolute -top-24 left-1/2 h-64 w-[40rem] -translate-x-1/2 rounded-full bg-accent/20 blur-3xl"
             />
             <div className="relative">
-              <h2 className="text-3xl font-extrabold tracking-tight sm:text-5xl">
+              <h2 className="contact-title text-3xl font-extrabold tracking-tight sm:text-5xl">
                 Let&apos;s <span className="grad-text">connect</span>
               </h2>
               <p className="mx-auto mt-4 max-w-xl text-lg text-mute">

@@ -237,3 +237,5 @@ html[data-theme="clarity"] {
 @media (prefers-reduced-motion: reduce) {
   [data-theme="clarity"] .photo { transition: none; }
 }
+[data-theme="clarity"] .contact-title { font-family: var(--font-display); font-stretch: 112%; letter-spacing: -0.02em; }
+@media (min-width: 1024px) { [data-theme="clarity"] .photo-wrap { max-width: 22rem; } }
