@@ -60,9 +60,9 @@ export const config = {
       code: "",
     },
     {
-      title: "MySecureSME SOC monitoring",
+      title: "MySOC by MySecureSME",
       description:
-        "At Sakra Edutech I deployed Wazuh 4.x for a SOC serving Malaysian SMEs, wrote MITRE ATT&CK-mapped rules for brute force, failed logons and PowerShell abuse, and automated agent rollout.",
+        "Managed security operations for SMEs across ASEAN. At Sakra Edutech I deployed Wazuh 4.x behind MySOC, wrote MITRE ATT&CK-mapped rules for brute force, failed logons and PowerShell abuse, and automated agent rollout.",
       tags: ["Wazuh", "Sysmon", "PowerShell"],
       image: "/projects/mysecuresme.webp",
       live: "",
